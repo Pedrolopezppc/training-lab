@@ -106,8 +106,8 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0}
 /* Training Lab: misma identidad que PPC Training Lab (Barlow / Barlow Condensed, grafito y verde lima) */
 header{gap:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.brand-mark{width:34px;height:34px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:var(--on-acc);flex:none}
-.brand-mark svg{width:20px;height:20px}
+.brand-mark{width:36px;height:36px;border-radius:9px;background:#1E2227;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.brand-mark svg{width:36px;height:36px}
 .brand-name{font-family:var(--fd);font-weight:700;font-size:21px;line-height:1;text-transform:uppercase;letter-spacing:.03em}
 .brand-sub{font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
 nav svg{width:21px;height:21px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -145,7 +145,7 @@ nav{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:max(12px,env(s
 <body>
 <div class="valbar" id="valbar" hidden><span class="grow" id="valtxt">Validación…</span><button class="ghost" id="valx">Cancelar</button></div>
 
-<header><span class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6M6 12l6-6 6 6M5 3h14"/></svg></span><span><span class="brand-name">Training Lab</span><span class="brand-sub" style="display:block">Análisis de salto</span></span></span><span class="sync" id="sync">Cargando…</span></header>
+<header><span class="brand"><span class="brand-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 76 C29 8 71 8 83 76 H76 C65 24 39 22 29 76Z" fill="#8CD600"/><path d="M41 52l9-9 9 9" stroke="#F2F4EF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M50 45v28" stroke="#F2F4EF" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="81" width="68" height="4" rx="2" fill="#F2F4EF"/></svg></span><span><span class="brand-name">Training Lab</span><span class="brand-sub" style="display:block">Análisis de salto</span></span></span><span class="sync" id="sync">Cargando…</span></header>
 <main>
 <section class="view" id="v-medir">
 <div class="an">
@@ -314,7 +314,7 @@ nav{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:max(12px,env(s
 </main>
 
 <nav>
-  <span class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6M6 12l6-6 6 6M5 3h14"/></svg></span><span><span class="brand-name">Training Lab</span><span class="brand-sub" style="display:block">Análisis de salto</span></span></span>
+  <span class="brand"><span class="brand-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 76 C29 8 71 8 83 76 H76 C65 24 39 22 29 76Z" fill="#8CD600"/><path d="M41 52l9-9 9 9" stroke="#F2F4EF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M50 45v28" stroke="#F2F4EF" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="81" width="68" height="4" rx="2" fill="#F2F4EF"/></svg></span><span><span class="brand-name">Training Lab</span><span class="brand-sub" style="display:block">Análisis de salto</span></span></span>
   <a href="#medir" data-v="medir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3.5v11L15 14"/></svg>Análisis</a>
   <a href="#deportistas" data-v="deportistas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>Deportistas</a>
   <a href="#historial" data-v="historial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historial</a>
@@ -1213,8 +1213,7 @@ async function drawCard(d){await Promise.all(['700 80px "Barlow Condensed"','600
   const fit=(s,max)=>{let t=s;while(x.measureText(t).width>max&&t.length>3)t=t.slice(0,-2);return t===s?s:t+'…'};
   x.fillStyle=BG;x.fillRect(0,0,W,H);
   // cabecera
-  x.fillStyle=GR;x.fillRect(0,0,W,250);rr(60,52,64,64,14,LI);x.strokeStyle=GR;x.lineWidth=7;x.lineCap='round';x.lineJoin='round';
-  x.beginPath();x.moveTo(92,104);x.lineTo(92,70);x.moveTo(78,84);x.lineTo(92,70);x.lineTo(106,84);x.moveTo(76,62);x.lineTo(108,62);x.stroke();
+  x.fillStyle=GR;x.fillRect(0,0,W,250);x.save();x.translate(56,48);x.scale(.72,.72);x.fillStyle='#8CD600';x.fill(new Path2D('M17 76 C29 8 71 8 83 76 H76 C65 24 39 22 29 76Z'));x.strokeStyle='#F2F4EF';x.lineWidth=5.5;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D('M41 52l9-9 9 9M50 45v28'));x.fillStyle='#F2F4EF';x.fillRect(16,81,68,4);x.restore();
   F(700,40,'Barlow Condensed');T('TRAINING LAB',140,96,'left','#fff');F(500,26);T(fmtD(d.last.fecha),W-60,96,'right','#B9C0C7');
   F(700,76,'Barlow Condensed');T(fit(d.a.nombre.toUpperCase(),W-120),60,190,'left','#fff');
   F(400,28);T(fit([d.a.equipo,d.a.deporte,d.a.posicion].filter(Boolean).join(' · ')||'Informe de salto',W-120),60,228,'left','#B9C0C7');
